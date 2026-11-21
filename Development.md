@@ -17,7 +17,7 @@ python -m pytest
 python -m unittest discover -s tests
 ```
 
-Both ran 13 tests at 0.1.1. `pytest.ini` limits collection to `tests/`, so the eval fixture is not collected. Tests build fake tokens at run time so the repository holds no literal secret, and the `gh` audit is tested against a fake API.
+Both ran 14 tests at 0.1.2. `pytest.ini` limits collection to `tests/`, so the eval fixture is not collected. Tests build fake tokens at run time so the repository holds no literal secret, and the `gh` audit is tested against a fake API.
 
 Skill evals are in [evals/evals.json](https://github.com/m4bwav/shieldwright/blob/main/evals/evals.json), results in [TESTS.md](https://github.com/m4bwav/shieldwright/blob/main/TESTS.md). The skill is an evergreen unit: research in RESEARCH.md, lessons in LEARNINGS.md, state in evergreen.json.
 

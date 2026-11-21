@@ -1,4 +1,4 @@
-`sw.py` is read-only and never prints a secret in full. Exit code 1 means findings for `repo`, `device` (a `FIX` line) and `pwned` (the password was found); `gh` always exits 0. Exit code 2 means a bad argument (argparse, or an unknown incident name). Outputs below are from v0.1.0 unless a section says otherwise.
+`sw.py` is read-only and never prints a secret in full. Exit code 1 means findings for `repo`, `device` (a `FIX` line) and `pwned` (the password was found) and, from 0.1.2, `gh` (any line marked `<- WARN`; before 0.1.2 `gh` always exited 0). Exit code 2 means a bad argument (argparse, or an unknown incident name). Outputs below are from v0.1.0 unless a section says otherwise.
 
 ## repo
 
@@ -46,14 +46,14 @@ sw.py gh OWNER/REPO [--json]
 sw.py gh OWNER [--json]
 ```
 
-Calls `gh api` for each repository (an owner name lists its non-archived repositories through `gh repo list`). It reports vulnerability alerts, Dependabot alerts, secret scanning, branch protection, rulesets, the default workflow token permission and whether Actions requires SHA-pinned actions. The run against this repository on 2026-11-21:
+Calls `gh api` for each repository (an owner name lists its non-archived repositories through `gh repo list`). It reports vulnerability alerts, Dependabot alerts, secret scanning, branch protection, rulesets, the default workflow token permission and whether Actions requires SHA-pinned actions. The run against this repository on 2026-11-21, after secret scanning, push protection and Dependabot alerts were switched on (v0.1.2, exit code 0):
 
 <!-- outputs: skip (live GitHub settings, they change) -->
 ```text
 m4bwav/shieldwright
-  vulnerability_alerts   off
-  dependabot_alerts      off
-  secret_scanning        off
+  vulnerability_alerts   on
+  dependabot_alerts      on (0 open)
+  secret_scanning        on (0 open)
   branch_protection      unknown
   rulesets               none
   workflow_token         read
@@ -61,7 +61,7 @@ m4bwav/shieldwright
 unavailable = needs a paid plan or a public repo; off = can be switched on in Settings
 ```
 
-A setting marked `<- WARN` needs attention (for example `workflow_token write`). `gh` exits 0 whatever it finds. Without the `gh` CLI it stops with `gh CLI not found`.
+A setting marked `<- WARN` needs attention: vulnerability alerts, Dependabot alerts or secret scanning `off`, open alerts, or `workflow_token write`. From 0.1.2 any WARN makes `gh` exit 1 (0.1.0 and 0.1.1 exited 0 whatever they found and did not mark these settings). Without the `gh` CLI it stops with `gh CLI not found`.
 
 ## device
 

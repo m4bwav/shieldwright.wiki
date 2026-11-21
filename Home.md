@@ -1,6 +1,6 @@
 shieldwright is a Claude Code plugin for defensive security at home: one person and their family. Ask Claude in plain words ("I committed my API key, did I leak it?", "is my PC secure?") and the `shieldwright` skill picks the route, runs its read-only checker `sw.py` and walks you through the fix.
 
-Current version: 0.1.1 ([Versions and upgrading](Versions-And-Upgrading)).
+Current version: 0.1.2 ([Versions and upgrading](Versions-And-Upgrading)).
 
 It checks only what you own and refuses attack tooling. It never runs history rewrites, force-pushes or revocations itself: it prints those commands for you to run.
 
