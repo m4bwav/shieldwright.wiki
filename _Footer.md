@@ -1,0 +1,1 @@
+This wiki describes shieldwright 0.1.1 and was last updated on 2026-11-21. The plugin is MIT licensed. Report problems in the [issues](https://github.com/m4bwav/shieldwright/issues). Source and releases: [m4bwav/shieldwright](https://github.com/m4bwav/shieldwright).
