@@ -1,4 +1,4 @@
-shieldwright is a Claude Code plugin for defensive security at home: one person and their family. Ask Claude in plain words ("I committed my API key, did I leak it?", "is my PC secure?") and the `shieldwright` skill picks the route, runs its read-only checker `sw.py` and walks you through the fix.
+shieldwright is an agent plugin for defensive security at home: one person and their family. Ask Claude in plain words ("I committed my API key, did I leak it?", "is my PC secure?") and the `shieldwright` skill picks the route, runs its read-only checker `sw.py` and walks you through the fix.
 
 Current version: 0.1.2 ([Versions and upgrading](Versions-And-Upgrading)).
 
