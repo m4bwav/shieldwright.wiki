@@ -1,6 +1,9 @@
 **[Home](Home)**
 
 - [Getting started](Getting-Started)
+- [Install Python](Install-Python)
+- [Install GitHub CLI](Install-GitHub-CLI)
+- [Troubleshooting](Troubleshooting)
 - [Commands](Commands)
 - [Secret scanning](Secret-Scanning)
 - [Incident playbooks](Incident-Playbooks)

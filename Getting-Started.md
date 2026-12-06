@@ -1,3 +1,11 @@
+New to this? Do these in order, skipping any you already have.
+
+1. Python 3.9 or later. Skip if `python --version` prints 3.9 or later; otherwise see [Install Python](Install-Python).
+2. The GitHub CLI, only for `sw.py gh`. Skip if `gh auth status` shows you logged in; otherwise see [Install GitHub CLI](Install-GitHub-CLI).
+3. The plugin, as in [Install](#install) below.
+
+Stuck? See [Troubleshooting](Troubleshooting).
+
 ## Install
 
 In Claude Code:
