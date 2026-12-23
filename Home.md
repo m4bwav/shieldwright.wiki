@@ -19,7 +19,7 @@ It checks only what you own and refuses attack tooling. It never runs history re
 
 - [Getting started](Getting-Started): install and the first questions to ask
 - [Commands](Commands): the `sw.py` commands in use, with output and exit codes
-- [Command list](Command-List): every command of `sw.py` 0.9.1 with its options, from the tool's own help.
+- [Command list](Command-List): every command of `sw.py` 0.10.0 with its options, from the tool's own help.
 - [Secret scanning](Secret-Scanning): the built-in rules, masking, gitleaks, workflow checks
 - [Incident playbooks](Incident-Playbooks): the six checklists in full
 - [How the skill works](How-The-Skill-Works): hard rules, routes and reference notes
