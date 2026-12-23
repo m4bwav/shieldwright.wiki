@@ -1,5 +1,6 @@
 | Version | Date | Changes |
 |---|---|---|
+| [0.11.0](https://github.com/m4bwav/shieldwright/releases/tag/v0.11.0) | 2026-12-23 | `oversight` lists the lines of a skill that tell the agent not to ask, stop or report; a finding with an emoji no longer stops a command on a Windows console without UTF-8 |
 | [0.10.0](https://github.com/m4bwav/shieldwright/releases/tag/v0.10.0) | 2026-12-23 | `skills` finds Python caches that differ from their source and orders in base64, hex or a letter shift; `agentperms` names allow rules with a way out; the scan says what it did not read |
 | [0.9.1](https://github.com/m4bwav/shieldwright/releases/tag/v0.9.1) | 2026-12-22 | `--help` explains every command |
 | [0.9.0](https://github.com/m4bwav/shieldwright/releases/tag/v0.9.0) | 2026-12-22 | `skills`: more spellings of known attacks, and `persistence`, `destructive`, `override-instruction` and `look-alike-letters`; reads `.mdc` and `.prompt`; exits 2 on a path that is no folder |
@@ -13,6 +14,10 @@
 | [0.1.2](https://github.com/m4bwav/shieldwright/releases/tag/v0.1.2) | 2026-11-21 | `sw.py gh` exits 1 on findings as documented; alert features off (secret scanning included) and open alerts are marked WARN |
 | [0.1.1](https://github.com/m4bwav/shieldwright/releases/tag/v0.1.1) | 2026-11-21 | the generic rule catches keywords inside longer names (`AWS_SECRET_ACCESS_KEY = "..."`); `marketplace.json`; `pytest.ini`; README install commands and wiki link |
 | [0.1.0](https://github.com/m4bwav/shieldwright/releases/tag/v0.1.0) | 2026-11-21 | first release: the skill, five reference notes and `sw.py` (repo, gh, device, pwned, incident) |
+
+## Upgrading to 0.11.0
+
+Update as below. Nothing was removed, and no exit code changed.
 
 ## Upgrading to 0.10.0
 

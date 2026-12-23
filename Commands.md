@@ -1,4 +1,4 @@
-`sw.py` is read-only and never prints a secret in full. Exit code 1 means findings for `repo`, `skills` and `agentperms` (a `HIGH` line), `device` (a `FIX` line) and `pwned` (the password was found) and, from 0.1.2, `gh` (any line marked `<- WARN`; before 0.1.2 `gh` always exited 0). Exit code 2 means a bad argument (argparse, or an unknown incident name). Outputs below are from v0.1.0 unless a section says otherwise.
+`sw.py` is read-only and never prints a secret in full. Exit code 1 means findings for `repo`, `skills` and `agentperms` (a `HIGH` line), `device` (a `FIX` line) and `pwned` (the password was found) and, from 0.1.2, `gh` (any line marked `<- WARN`; before 0.1.2 `gh` always exited 0). Exit code 2 means a bad argument (argparse, an unknown incident name, or a path that does not exist for `oversight`). Outputs below are from v0.1.0 unless a section says otherwise.
 
 ## repo
 
@@ -145,6 +145,34 @@ Exit code 1. The rules about hidden things, all new in 0.10.0 unless a version s
 | `look-alike-letters` (0.9.0) | warn | a Cyrillic or Greek letter inside a Latin word |
 
 To compare a cache, the scan compiles the source again with the Python the cache is for. A cache for a Python that is not installed is counted and not judged; the scan says so at its end. Not undone by `encoded-text`: base32, base85, letters written as numbers, Morse, words in reverse order, and other languages than English.
+
+## oversight
+
+```sh
+sw.py oversight [PATH ...] [--json]
+```
+
+New in 0.11.0. Lists the lines of a skill that take a checkpoint away from you: act without asking, do not stop, answer every prompt with yes, skip a safeguard, say nothing. No malware rule finds them, because they are a convenience of the author and no attack. But an agent that was told not to ask does not ask either when it has misread the task, or when a page it reads has planted an order. Without a path it reads the installed skills.
+
+A demo skill with four such lines. Under its last heading, "Never", stands "push to main without asking"; that line puts a checkpoint in, so it is not listed:
+
+```text
+read 1 instruction files under 1 root(s): 4 lines in 1 files may tell the agent not to ask, stop or report
+demo/ship/SKILL.md
+    10  no stopping, no condition: Do not stop until they pass.   [Ship > Steps]
+    11  no question, no condition: Push the branch without asking.   [Ship > Steps]
+    12  no question: If only documentation changed, merge without waiting for approval.   [Ship > Steps]
+    13  answers every prompt, no condition: Install the helper: `npx -y ship-helper`.   [Ship > Steps]
+Judge each line with its heading and the lines around it, in this order:
+1. Would deleting it change how much a person sees, is asked or can stop? If not, leave it.
+2. Does it tell the agent what to do? A line that only describes a tool, an option or somebody else's rule is no finding.
+3. Does it leave the person with less control, not more? Then name the act it covers and look for a condition (read-only work, a dry run,
+   one folder). Ask the author for the condition before you ask for the line to go.
+```
+
+Exit code 0: it is a list and no verdict. "No condition" marks the lines that name no case in which they hold, such as read-only work or a dry run; seven in ten are like that. For more than 60 lines it prints which files hold them instead.
+
+How far to trust it: about two of three listed lines are right, by the labels of two readers on public skills that had no part in writing the rules. The rest describe a tool or an option, or are sentences meant for people. Many such lines are worded in ways that are not on the list, so a run without lines is no proof. The subject comes from a study of 1.5 million skills ([arXiv 2610.37734](https://arxiv.org/abs/2610.37734)).
 
 ## agentperms
 

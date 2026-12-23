@@ -1,6 +1,6 @@
 <!-- wikiwright commands: written from the tool's own help. Run the command again instead of editing. -->
 
-Every command of `sw.py` 0.10.0, printed from the tool's own help.
+Every command of `sw.py` 0.11.0, printed from the tool's own help.
 
 | command | what it does |
 |---|---|
@@ -12,6 +12,7 @@ Every command of `sw.py` 0.10.0, printed from the tool's own help.
 | [`incident`](#incident) | ordered checklist for an incident |
 | [`skills`](#skills) | installed agent skills and plugins that look like malware |
 | [`agentperms`](#agentperms) | risky rules in agent permission settings; never writes |
+| [`oversight`](#oversight) | skill lines that tell an agent not to ask, stop or report: a list to judge, no verdict |
 | [`optout`](#optout) | your list of people-search removals, and which are due for another look |
 
 ## repo
@@ -152,6 +153,25 @@ usage: sw.py agentperms [-h] [--json] [files ...]
 
 positional arguments:
   files
+
+options:
+  -h, --help  show this help message and exit
+  --json
+```
+
+</details>
+
+## oversight
+
+Skill lines that tell an agent not to ask, stop or report: a list to judge, no verdict
+
+<details><summary>Usage and options</summary>
+
+```text
+usage: sw.py oversight [-h] [--json] [paths ...]
+
+positional arguments:
+  paths
 
 options:
   -h, --help  show this help message and exit
